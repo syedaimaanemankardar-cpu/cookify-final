@@ -1,5 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
+import RecipeDisplay from "./recipe";
+import "./recipe.jsx"
 import {
   ChefHat,
   Search,
@@ -23,24 +25,46 @@ export default function Dashboard() {
     navigate("/login");
   };
 
-  // Check token & get user data
-  useEffect(() => {
-    const token = localStorage.getItem("token");
-    const userData = localStorage.getItem("user");
+  const handleGenerateRecipe = () => {
+  if (!ingredients.trim()) return;
 
-    if (!token || !userData) {
-      navigate("/login");
-      return;
-    }
+  const parsedIngredients = ingredients
+    .split(",")
+    .map(i => i.trim())
+    .filter(Boolean);
 
-    try {
-      setUser(JSON.parse(userData));
-    } catch (err) {
-      localStorage.removeItem("token");
-      localStorage.removeItem("user");
-      navigate("/login");
-    }
-  }, [navigate]);
+  // 🔴 SAVE INGREDIENTS
+  localStorage.setItem(
+    "ingredients",
+    JSON.stringify(parsedIngredients)
+  );
+
+  navigate("/recipe", {
+    state: { ingredients: parsedIngredients },
+  });
+};
+
+
+  
+
+  // // Check token & get user data
+  // useEffect(() => {
+  //   const token = localStorage.getItem("token");
+  //   const userData = localStorage.getItem("user");
+
+  //   if (!token || !userData) {
+  //     navigate("/login");
+  //     return;
+  //   }
+
+  //   try {
+  //     setUser(JSON.parse(userData));
+  //   } catch (err) {
+  //     localStorage.removeItem("token");
+  //     localStorage.removeItem("user");
+  //     navigate("/login");
+  //   }
+  // }, [navigate]);
 
   // Sample data
   const stats = [
@@ -157,8 +181,12 @@ export default function Dashboard() {
               placeholder="e.g., chicken, tomatoes, garlic..."
               className="flex-1 px-6 py-4 text-lg border-2 border-green-300 rounded-2xl focus:outline-none focus:border-yellow-400 focus:ring-4 focus:ring-yellow-100"
             />
-            <button className="bg-yellow-400 hover:bg-yellow-500 text-green-900 font-bold px-8 py-4 rounded-2xl shadow-lg hover:shadow-xl transform hover:-translate-y-1 transition-all flex items-center gap-2">
-              <Search size={24} /> Generate
+            <button
+              onClick={handleGenerateRecipe}
+              className="bg-yellow-400 hover:bg-yellow-500 text-green-900 font-bold px-8 py-4 rounded-2xl shadow-lg hover:shadow-xl transform hover:-translate-y-1 transition-all flex items-center gap-2"
+            >
+              <Search size={24} />
+              Generate
             </button>
           </div>
         </div>

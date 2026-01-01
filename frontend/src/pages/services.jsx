@@ -131,10 +131,10 @@ export default function Services() {
                       </div>
                     ))}
                   </div>
-                  <button className="bg-yellow-400 hover:bg-yellow-500 text-green-900 font-bold px-8 py-3 rounded-full shadow-lg hover:shadow-xl transform hover:-translate-y-1 transition-all inline-flex items-center gap-2">
+                  {/* <button className="bg-yellow-400 hover:bg-yellow-500 text-green-900 font-bold px-8 py-3 rounded-full shadow-lg hover:shadow-xl transform hover:-translate-y-1 transition-all inline-flex items-center gap-2">
                     Get Started
                     <ArrowRight size={20} />
-                  </button>
+                  </button> */}
                 </div>
 
                 {/* Visual Side */}

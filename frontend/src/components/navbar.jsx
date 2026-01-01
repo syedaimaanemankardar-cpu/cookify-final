@@ -55,7 +55,7 @@ export default function Navbar() {
             </Link>
             <Link to="/contact" className="text-white font-semibold text-lg hover:text-yellow-400 transition-colors duration-200">
               Contact Us
-            </Link>
+            </Link>zzzzzz
           </div>
 
           {/* Desktop Auth Buttons */}

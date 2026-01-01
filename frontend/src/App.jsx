@@ -9,6 +9,9 @@ import Dashboard from "./pages/dashboard";
 import Contact from "./pages/contact";
 import Navbar from "./components/navbar";
 import Footer from "./components/footer";
+import "./pages/recipe"
+import RecipeDisplay from "./pages/recipe";
+
 
 function App() {
   return (
@@ -20,7 +23,8 @@ function App() {
         <Route path="/register" element={<Register />} />
         <Route path="/about" element={<About />} />
         <Route path="/services" element={<Services />} />
-        <Route path="/dashboard" element={<ProtectedRoute><Dashboard /> </ProtectedRoute>}/>
+        <Route path="/dashboard" element={<Dashboard />}/>
+        <Route path="/recipe" element={<RecipeDisplay />} />
         <Route path="/contact" element={<Contact />} />
       </Routes>
       <Footer />
